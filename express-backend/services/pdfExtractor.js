@@ -48,7 +48,11 @@ async function extractTextFromPdf(pdfBuffer) {
     pdfParser.on("pdfParser_dataReady", onReady);
 
     try {
-      pdfParser.parseBuffer(pdfBuffer);
+      // pdf2json 4.x ignores byteOffset for buffers backed by a larger ArrayBuffer.
+      // Multer uploads can be slices, so copy into a dedicated backing buffer.
+      const standaloneBuffer = Buffer.alloc(pdfBuffer.length);
+      pdfBuffer.copy(standaloneBuffer);
+      pdfParser.parseBuffer(standaloneBuffer);
     } catch (err) {
       // parseBuffer may throw synchronously for invalid inputs
       if (!settled) {
