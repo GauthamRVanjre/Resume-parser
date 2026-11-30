@@ -1,7 +1,6 @@
 // services/pdfExtractor.js
 // Converts a PDF buffer into plain text using pdf2json
-import { createRequire } from "module";
-const PDFParser = createRequire(import.meta.url)("pdf2json");
+import PDFParser from "pdf2json";
 
 /**
  * Takes a PDF file buffer → returns all text as a string
